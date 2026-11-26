@@ -5,7 +5,7 @@ import productService from '../services/productService';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToHome from '../components/common/BackToHome';
-import { ShoppingCart, Package, Sparkles, Search, Check, ShieldCheck, Truck, X, RotateCcw, ArrowUpDown } from 'lucide-react';
+import { ShoppingCart, Package, Sparkles, Check, ShieldCheck, Truck, RotateCcw, ArrowUpDown } from 'lucide-react';
 import { CATALOG_PRODUCTS } from '../data/catalog';
 import './Products.css';
 
@@ -28,7 +28,6 @@ const pricePerKg = (p) => {
 const Products = () => {
   const [products, setProducts] = useState(CATALOG_PRODUCTS);
   const [loading, setLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('all');
   const [activeCategory, setActiveCategory] = useState('all');
   const [sortBy, setSortBy] = useState('recommended');
@@ -83,15 +82,10 @@ const Products = () => {
 
   const filteredProducts = products
     .filter((p) => {
-      const term = searchTerm.trim().toLowerCase();
-      const matchesSearch =
-        !term ||
-        p.name.toLowerCase().includes(term) ||
-        (p.description && p.description.toLowerCase().includes(term));
       const matchesSize = activeFilter === 'all' || p.size === activeFilter;
       const category = p.category || 'nutrition';
       const matchesCategory = activeCategory === 'all' || category === activeCategory;
-      return matchesSearch && matchesSize && matchesCategory;
+      return matchesSize && matchesCategory;
     })
     .sort((a, b) => {
       if (sortBy === 'price-low') return a.retailPrice - b.retailPrice;
@@ -103,10 +97,9 @@ const Products = () => {
     });
 
   const hasActiveFilters =
-    searchTerm !== '' || activeFilter !== 'all' || activeCategory !== 'all' || sortBy !== 'recommended';
+    activeFilter !== 'all' || activeCategory !== 'all' || sortBy !== 'recommended';
 
   const resetFilters = () => {
-    setSearchTerm('');
     setActiveFilter('all');
     setActiveCategory('all');
     setSortBy('recommended');
@@ -124,27 +117,6 @@ const Products = () => {
           <span className="banner-tag">DAILY EQUINE SUPPLEMENTS</span>
           <h1>Products Catalog</h1>
           <p>Scientific daily nutrition mixes engineered for high endurance, digestion, and coat health.</p>
-
-          <div className="search-bar-wrapper">
-            <Search size={20} className="search-icon" />
-            <input
-              type="text"
-              placeholder="Search products or ingredients..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              aria-label="Search products"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                className="search-clear-btn"
-                onClick={() => setSearchTerm('')}
-                aria-label="Clear search"
-              >
-                <X size={16} />
-              </button>
-            )}
-          </div>
 
           <div className="catalog-trust-row">
             <span><ShieldCheck size={15} /> 100% Natural</span>
@@ -233,7 +205,7 @@ const Products = () => {
           <div className="empty-catalog-card">
             <Package size={48} className="empty-icon" />
             <h3>No Products Found</h3>
-            <p>Try a different size or clear your search to see all packs.</p>
+            <p>Try a different size to see all packs.</p>
             <button
               type="button"
               className="filter-chip active"

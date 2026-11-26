@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import AppRoutes from './routes/AppRoutes';
+import ScrollToTop from './components/routing/ScrollToTop';
 import ChatWindow from './components/ChatWindow';
 import './App.css';
 
@@ -8,6 +9,9 @@ function App() {
 
   return (
     <div className="app-container">
+      {/* Always start every page at its top section */}
+      <ScrollToTop />
+
       {/* Central Role-Based Router */}
       <AppRoutes />
 

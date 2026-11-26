@@ -13,7 +13,7 @@ const QUICK_ACTIONS = [
 const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
 
 const stripEmoji = (content) =>
-  content.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').replace(/  +/g, ' ');
+  content.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').replace(/[ ]{2,}/g, ' ');
 
 const getLocalReply = (question) => {
   const normalizedQuestion = question.toLowerCase();
@@ -58,10 +58,14 @@ const ChatWindow = ({ onClose }) => {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const chatEndRef = useRef(null);
+  const chatBodyRef = useRef(null);
 
+  // Only scroll the message stream itself. Using scrollIntoView on a page-wide
+  // level made the whole page jump to the bottom when the chat opened.
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const body = chatBodyRef.current;
+    if (!body) return;
+    body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
   }, [messages, isLoading]);
 
   const handleSend = async (textToSend) => {
@@ -124,7 +128,7 @@ const ChatWindow = ({ onClose }) => {
       </header>
 
       {/* Message Stream */}
-      <div className="aetmaad-chat-body" aria-live="polite">
+      <div className="aetmaad-chat-body" ref={chatBodyRef} aria-live="polite">
         {messages.map((msg, idx) => (
           <div key={idx} className={`chat-message ${msg.role}`}>
             <div className="message-avatar">
@@ -152,7 +156,7 @@ const ChatWindow = ({ onClose }) => {
             </div>
           </div>
         )}
-        <div ref={chatEndRef} />
+        <div />
       </div>
 
       {/* Quick Action Chips */}
