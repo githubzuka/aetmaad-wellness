@@ -23,7 +23,7 @@ const DonateModal = ({ isOpen, onClose, selectedAmount, isMonthly }) => {
 
   // 1. REPLACE THIS WITH YOUR ACTUAL GPAY / UPI ID
   const YOUR_UPI_ID = 'zuveriakazi2808-1@okhdfcbank'; // e.g. 9876543210@okaxis or yourname@okhdfcbank
-  const RECIPIENT_NAME = 'Working Horses Initiative';
+  const RECIPIENT_NAME = 'Zuveria Kazi'; // must match the payee encoded in the QR image
 
   // NPCI-compliant UPI Link for Mobile Tap
   const upiString = `upi://pay?pa=${YOUR_UPI_ID}&pn=${encodeURIComponent(RECIPIENT_NAME)}&am=${selectedAmount}&cu=INR&tn=${encodeURIComponent('Donation')}`;
@@ -155,16 +155,38 @@ const DonateModal = ({ isOpen, onClose, selectedAmount, isMonthly }) => {
                 </div>
               </div>
 
-              {/* Direct reference to public/images/qr-code.png */}
+              {/* QR code image from /public/images/qrcode.png */}
               <div className="donatemodal-qr-box">
-                <img 
-                  src="/images/image.png" 
-                  alt="Payment QR Code" 
+                <img
+                  src="/images/qrcode.png"
+                  alt={`UPI payment QR code for ${RECIPIENT_NAME}`}
                   className="donatemodal-qr-image"
                 />
               </div>
 
-             
+              <div className="donatemodal-upi-details">
+                <p className="donatemodal-upi-label">Paying to</p>
+                <p className="donatemodal-upi-name">{RECIPIENT_NAME}</p>
+                <p className="donatemodal-upi-id">{YOUR_UPI_ID}</p>
+                <a
+                  className="donatemodal-upi-app-link"
+                  href={upiString}
+                >
+                  Open UPI app on this device
+                </a>
+              </div>
+
+              <ol className="donatemodal-steps">
+                <li>Scan the QR or tap <strong>Open UPI app</strong>.</li>
+                <li>Pay ₹{Number(selectedAmount || 0).toLocaleString('en-IN')} to {RECIPIENT_NAME}.</li>
+                <li>Return here and tap <strong>Complete Transaction</strong>.</li>
+              </ol>
+
+              <div className="donatemodal-donor-summary">
+                <span>Contributing as</span>
+                <strong>{formData.fullName || formData.email || 'Anonymous'}</strong>
+                {formData.phone && <span>{formData.phone}</span>}
+              </div>
 
               <button
                 type="button"
@@ -173,9 +195,18 @@ const DonateModal = ({ isOpen, onClose, selectedAmount, isMonthly }) => {
                 onClick={handlePaymentComplete}
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Recording Contribution...' : 'I Have Completed the Payment'}
+                {isSubmitting ? 'Recording Contribution...' : 'Complete Transaction'}
               </button>
               {error && <p className="donatemodal-error" role="alert">{error}</p>}
+
+              <button
+                type="button"
+                className="donatemodal-back-btn"
+                onClick={() => { setShowQRView(false); setError(''); }}
+                disabled={isSubmitting}
+              >
+                ← Back to details
+              </button>
             </div>
           )
         ) : (

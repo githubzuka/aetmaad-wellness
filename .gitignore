@@ -22,6 +22,7 @@ backend/.env.*
 
 # Test artefacts
 *.png
+!public/images/**
 backend-test.log
 backend-test.err
 build-check.log

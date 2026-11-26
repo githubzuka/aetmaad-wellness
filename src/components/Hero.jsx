@@ -1,19 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import './Hero.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 const Hero = () => {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
 
+  // Buy Now always takes the user to the product catalog to choose a pack size.
   const handleBuyNowClick = () => {
-    if (!isAuthenticated) {
-      navigate('/login', { state: { from: '/cart' } });
-    } else {
-      navigate('/cart');
-    }
+    navigate('/products');
   };
 
   const handleDonateClick = () => {

@@ -58,7 +58,52 @@
 .tax-receipt-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px; padding: 12px 18px; border: 1px solid #ead8a6; border-radius: 7px; background: #fffaf0; color: #a27b18; font-size: 13px; font-weight: 700; }
 .btn-another-donation { padding: 14px 28px; border: 0; border-radius: 7px; background: #0b4622; color: #ffffff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 
+/* ---------- UPI QR STEP ---------- */
+.donate-qr-card { padding: 32px 28px; border: 1px solid #dfe8df; border-radius: 14px; background: #ffffff; box-shadow: 0 14px 34px rgba(18, 52, 28, 0.07); }
+.donate-qr-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px dashed #dbe6dc; }
+.donate-qr-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: #eff8f0; color: #28713b; }
+.donate-qr-head h3 { margin: 0 0 4px; color: #17251a; font-family: var(--font-serif, Georgia, serif); font-size: 23px; font-weight: 700; }
+.donate-qr-head p { margin: 0; color: #536257; font-size: 13px; line-height: 1.5; }
+
+.donate-qr-body { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+.donate-qr-box { display: flex; align-items: center; justify-content: center; padding: 14px; border: 1px solid #d8e3d9; border-radius: 14px; background: #fbfdfb; }
+.donate-qr-image { display: block; width: 220px; height: 220px; object-fit: contain; border-radius: 10px; background: #ffffff; }
+.donate-qr-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 220px; height: 220px; color: #a27b18; font-size: 12px; font-weight: 700; text-align: center; }
+
+.donate-qr-details { min-width: 0; }
+.donate-qr-label { margin: 0 0 2px; color: #718077; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.donate-qr-name { margin: 0 0 12px; color: #17251a; font-size: 19px; font-weight: 800; }
+.donate-qr-upi, .donate-qr-amount, .donate-qr-donor { margin: 0 0 8px; color: #536257; font-size: 13.5px; line-height: 1.5; word-break: break-word; }
+.donate-qr-upi strong, .donate-qr-amount strong, .donate-qr-donor strong { color: #17251a; font-weight: 800; }
+.donate-qr-amount strong { color: #0b4622; font-size: 17px; }
+.donate-qr-note { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #ead8a6; border-radius: 9px; background: #fffaf0; color: #77571a; font-size: 12.5px; line-height: 1.55; }
+
+.donate-qr-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn-qr-back { flex: 0 0 auto; min-height: 52px; padding: 14px 22px; border: 1px solid #d2ded4; border-radius: 7px; background: #ffffff; color: #26352a; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+.btn-qr-back:hover:not(:disabled) { border-color: #0b4622; background: #f1f8f3; }
+.btn-qr-back:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-qr-confirm { flex: 1 1 240px; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 22px; border: 0; border-radius: 7px; background: #0b4622; color: #ffffff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(11, 70, 34, 0.2); transition: transform 0.2s ease, background 0.2s ease; }
+.btn-qr-confirm:hover:not(:disabled) { background: #072f16; transform: translateY(-2px); }
+.btn-qr-confirm:disabled { opacity: 0.7; cursor: progress; transform: none; }
+
 @media (max-width: 900px) { .donate-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .donate-qr-body { grid-template-columns: 1fr; justify-items: center; gap: 22px; }
+  .donate-qr-details { width: 100%; text-align: center; }
+  .donate-qr-note { text-align: left; }
+}
+@media (max-width: 640px) {
+  .donate-qr-card { padding: 24px 18px; }
+  .donate-qr-head { gap: 12px; }
+  .donate-qr-head h3 { font-size: 20px; }
+  .donate-qr-image, .donate-qr-fallback { width: min(240px, 70vw); height: min(240px, 70vw); }
+  .donate-qr-actions { flex-direction: column-reverse; }
+  .btn-qr-back, .btn-qr-confirm { flex: 1 1 auto; width: 100%; }
+  .donation-success-card { padding: 36px 20px; }
+  .donation-success-card h2 { font-size: 24px; }
+  .impact-summary-card { padding: 22px 18px; }
+  .btn-another-donation { width: 100%; }
+}
 @media (max-width: 640px) {
   .donate-hero-banner { padding: 48px 20px 54px; }
   .donate-banner-container h1 { font-size: 38px; }

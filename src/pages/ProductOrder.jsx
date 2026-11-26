@@ -5,6 +5,7 @@ import productService from '../services/productService';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToHome from '../components/common/BackToHome';
+import { getCatalogProduct } from '../data/catalog';
 import { ShoppingBag, ArrowLeft, Plus, Minus, Check, Sparkles, ShieldCheck, Truck, Package } from 'lucide-react';
 import './ProductOrder.css';
 
@@ -31,16 +32,19 @@ const ProductOrder = () => {
         }
       } catch (err) {
         console.error('Failed to load product by ID:', err);
-        // Fallback product details if ID fails or is default
-        setProduct({
-          _id: productId || 'default-equine-mix',
-          name: 'ASHVA Equine Nutrition Mix (10kg)',
-          description: 'Natural daily nutritional supplement specially formulated to improve stamina, digestion, immunity, hoof strength, and coat health for working and performance horses.',
-          retailPrice: 1500,
-          bulkPrice: 1200,
-          image: '/images/enquine.png',
-          stock: 200,
-        });
+        // Fallback to the local catalog so every pack (1/2/5/10 kg) shows
+        // the correct image and price even when the backend is unreachable.
+        setProduct(
+          getCatalogProduct(productId) || {
+            _id: productId || 'default-equine-mix',
+            name: 'ASHVA Equine Nutrition Mix (10kg)',
+            description: 'Natural daily nutritional supplement specially formulated to improve stamina, digestion, immunity, hoof strength, and coat health for working and performance horses.',
+            retailPrice: 1500,
+            bulkPrice: 1200,
+            image: '/images/enquine.png',
+            stock: 200,
+          }
+        );
       } finally {
         setLoading(false);
       }

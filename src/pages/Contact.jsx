@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToHome from '../components/common/BackToHome';
@@ -34,13 +35,26 @@ const CATEGORIES = [
 ];
 
 const Contact = () => {
+  // Products page links here with ?product=<name>&size=<size>&category=order
+  // so a shopper can ask about a specific pack without retyping anything.
+  const [searchParams] = useSearchParams();
+  const productName = searchParams.get('product') || '';
+  const productSize = searchParams.get('size') || '';
+  const presetCategory = searchParams.get('category');
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: '',
-    category: 'general',
-    message: '',
+    subject: productName ? `Enquiry about ${productName}` : '',
+    category: ['general', 'order', 'volunteer', 'donation', 'complaint'].includes(presetCategory)
+      ? presetCategory
+      : 'general',
+    message: productName
+      ? `Hi ASHVA, I would like to know more about ${productName}${
+          productSize ? ` (${productSize})` : ''
+        }. Please guide me on the right pack for my horse.`
+      : '',
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -64,7 +78,20 @@ const Contact = () => {
 
   const resetForm = () => {
     setSubmitted(false);
-    setFormData({ name: '', email: '', phone: '', subject: '', category: 'general', message: '' });
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      subject: productName ? `Enquiry about ${productName}` : '',
+      category: ['general', 'order', 'volunteer', 'donation', 'complaint'].includes(presetCategory)
+        ? presetCategory
+        : 'general',
+      message: productName
+        ? `Hi ASHVA, I would like to know more about ${productName}${
+            productSize ? ` (${productSize})` : ''
+          }. Please guide me on the right pack for my horse.`
+        : '',
+    });
   };
 
   return (
@@ -92,7 +119,7 @@ const Contact = () => {
                 <button className="btn-send-another" onClick={resetForm}>Send Another Message</button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="contact-form">
+              <form onSubmit={handleSubmit} className="contact-form" id="contact-form">
                 <h2>Send Us a Message</h2>
 
                 {error && (
