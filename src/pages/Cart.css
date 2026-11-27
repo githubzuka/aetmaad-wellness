@@ -335,3 +335,93 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .cart-main-container { padding: 32px 20px 64px; }
+  .cart-title { font-size: 28px; margin-bottom: 22px; }
+  .cart-summary-card { padding: 24px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .cart-main-container { padding: 24px 16px 56px; }
+  .cart-title { font-size: 24px; margin: 8px 0 18px; }
+
+  /* Each item stacks: image + details on top, controls + price below */
+  .cart-item-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .cart-item-img-box { width: 60px; height: 60px; }
+
+  .cart-item-details {
+    flex: 1 1 calc(100% - 76px);
+    min-width: 0;
+  }
+
+  .cart-item-details h3 {
+    font-size: 14.5px;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .unit-price-label { font-size: 12px; }
+
+  /* Quantity pill and price share the full width under the details */
+  .cart-item-price-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .cart-item-qty-controls { padding: 4px 6px; }
+  .item-subtotal-val { font-size: 15px; }
+
+  .bulk-active-banner { font-size: 12.5px; padding: 10px 14px; }
+
+  .cart-summary-card { padding: 20px 18px; border-radius: 16px; }
+  .cart-summary-card h2 { font-size: 18px; margin-bottom: 16px; }
+
+  .summary-row { font-size: 13px; }
+  .summary-row.grand-total { font-size: 16px; }
+  .grand-total-val { font-size: 21px; }
+
+  .btn-place-order-main { font-size: 15px; padding: 15px; min-height: 50px; }
+
+  .empty-cart-card,
+  .cart-order-success {
+    padding: 32px 20px;
+    border-radius: 16px;
+  }
+
+  /* Success actions stack so both buttons stay tappable */
+  .cart-success-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-view-orders,
+  .btn-continue,
+  .btn-browse-catalog {
+    width: 100%;
+    text-align: center;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cod-success-summary-box { padding: 16px; }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 380px) {
+  .cart-item-details h3 { font-size: 13.5px; }
+  .cart-qty-btn { width: 30px; height: 30px; }
+  .qty-input { width: 52px; }
+}

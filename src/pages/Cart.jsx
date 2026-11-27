@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -7,7 +7,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToHome from '../components/common/BackToHome';
 import PaymentModal from '../components/Cart/PaymentModal';
-import { ShoppingCart, Trash2, Plus, Minus, ArrowLeft, Sparkles, CheckCircle2, AlertCircle, Lock, Truck, CreditCard } from 'lucide-react';
+import { ShoppingCart, Trash2, Plus, Minus, ArrowLeft, Sparkles, CheckCircle2, AlertCircle, Lock, Truck } from 'lucide-react';
 import './Cart.css';
 
 const Cart = () => {
@@ -16,7 +16,6 @@ const Cart = () => {
   const navigate = useNavigate();
 
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [orderPlaced, setOrderPlaced] = useState(null);
 
@@ -42,7 +41,6 @@ const Cart = () => {
 
   // Callback from PaymentModal on "Confirm Order with Cash on Delivery"
   const handleConfirmOrder = async (orderPayload) => {
-    setLoading(true);
     setError(null);
 
     try {
@@ -60,8 +58,6 @@ const Cart = () => {
     } catch (err) {
       setError(err.message || 'Checkout failed. Please try again.');
       throw err;
-    } finally {
-      setLoading(false);
     }
   };
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import productService from '../services/productService';
@@ -6,7 +6,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import BackToHome from '../components/common/BackToHome';
 import { getCatalogProduct } from '../data/catalog';
-import { ShoppingBag, ArrowLeft, Plus, Minus, Check, Sparkles, ShieldCheck, Truck, Package } from 'lucide-react';
+import { ShoppingBag, ArrowLeft, Plus, Minus, Check, Sparkles, ShieldCheck, Truck } from 'lucide-react';
 import './ProductOrder.css';
 
 const ProductOrder = () => {
@@ -17,7 +17,6 @@ const ProductOrder = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
-  const [orderNote, setOrderNote] = useState('');
   const [addedSuccess, setAddedSuccess] = useState(false);
 
   useEffect(() => {
@@ -32,17 +31,17 @@ const ProductOrder = () => {
         }
       } catch (err) {
         console.error('Failed to load product by ID:', err);
-        // Fallback to the local catalog so every pack (1/2/5/10 kg) shows
+        // Fallback to the local catalog so every pack (1/2/5 kg) shows
         // the correct image and price even when the backend is unreachable.
         setProduct(
           getCatalogProduct(productId) || {
-            _id: productId || 'default-equine-mix',
-            name: 'ASHVA Equine Nutrition Mix (10kg)',
+            _id: productId || 'ashva-mix-2kg',
+            name: 'ASHVA Equine Nutrition Mix (2 kg)',
             description: 'Natural daily nutritional supplement specially formulated to improve stamina, digestion, immunity, hoof strength, and coat health for working and performance horses.',
-            retailPrice: 1500,
-            bulkPrice: 1200,
-            image: '/images/enquine.png',
-            stock: 200,
+            retailPrice: 480,
+            bulkPrice: 420,
+            image: '/images/2kgmix.png',
+            stock: 150,
           }
         );
       } finally {
@@ -77,7 +76,8 @@ const ProductOrder = () => {
   const savings = isBulkTier ? retailSubtotal - subtotal : 0;
 
   const handleAddToCart = () => {
-    addToCart(product, quantity, { isBulkTier, orderNote });
+    if (addedSuccess) return;
+    addToCart(product, quantity, { isBulkTier });
     setAddedSuccess(true);
     setTimeout(() => {
       navigate('/cart');
@@ -169,8 +169,12 @@ const ProductOrder = () => {
                   className="qty-input"
                   min="1"
                   max="500"
+                  inputMode="numeric"
                   value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                  onChange={(e) => {
+                    const next = Math.min(500, Math.max(1, parseInt(e.target.value, 10) || 1));
+                    setQuantity(next);
+                  }}
                 />
 
                 <button
@@ -200,22 +204,24 @@ const ProductOrder = () => {
             </div>
 
             {/* Action Button */}
-            <button
-              className={`btn-add-to-cart-main ${addedSuccess ? 'success' : ''}`}
-              onClick={handleAddToCart}
-            >
-              {addedSuccess ? (
-                <>
-                  <Check size={20} />
-                  Added to Cart! Redirecting...
-                </>
-              ) : (
-                <>
-                  <ShoppingBag size={20} />
-                  Add to Cart & Proceed
-                </>
-              )}
-            </button>
+            <div className="order-action-bar">
+              <button
+                className={`btn-add-to-cart-main ${addedSuccess ? 'success' : ''}`}
+                onClick={handleAddToCart}
+              >
+                {addedSuccess ? (
+                  <>
+                    <Check size={20} />
+                    Added to Cart! Redirecting...
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag size={20} />
+                    Add to Cart & Proceed
+                  </>
+                )}
+              </button>
+            </div>
 
           </div>
 

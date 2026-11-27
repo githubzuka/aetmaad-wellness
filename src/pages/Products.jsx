@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import productService from '../services/productService';
@@ -296,7 +296,7 @@ const Products = () => {
                       product.name
                     )}&size=${encodeURIComponent(
                       product.size || product.weight || ''
-                    )}#contact-form`}
+                    )}`}
                   >
                     Need help choosing? Chat with us
                   </Link>

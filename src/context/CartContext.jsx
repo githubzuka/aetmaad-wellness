@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 const CartContext = createContext(null);
 
@@ -6,7 +6,15 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const savedCart = localStorage.getItem('ashva_cart');
-      return savedCart ? JSON.parse(savedCart) : [];
+      if (!savedCart) return [];
+      const parsed = JSON.parse(savedCart);
+      // Older builds stored `{ items: [...] }` and some values are corrupt.
+      // Always hand the app a plain array so `.reduce`/`.filter` never crash.
+      if (Array.isArray(parsed)) return parsed.filter((i) => i && typeof i === 'object');
+      if (parsed && Array.isArray(parsed.items)) {
+        return parsed.items.filter((i) => i && typeof i === 'object');
+      }
+      return [];
     } catch {
       return [];
     }
@@ -53,23 +61,23 @@ export const CartProvider = ({ children }) => {
   }, []);
 
   /**
-   * Update quantity of a specific item
+   * Remove item from cart
+   */
+  const removeFromCart = useCallback((productId) => {
+    setCartItems((prevItems) => prevItems.filter((item) => item._id !== productId));
+  }, []);
+
+  /**
+   * Update quantity of a specific item (drop to 0 removes the row)
    */
   const updateQuantity = useCallback((productId, quantity) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      setCartItems((prevItems) => prevItems.filter((item) => item._id !== productId));
       return;
     }
     setCartItems((prevItems) =>
       prevItems.map((item) => (item._id === productId ? { ...item, quantity } : item))
     );
-  }, []);
-
-  /**
-   * Remove item from cart
-   */
-  const removeFromCart = useCallback((productId) => {
-    setCartItems((prevItems) => prevItems.filter((item) => item._id !== productId));
   }, []);
 
   /**
@@ -80,11 +88,14 @@ export const CartProvider = ({ children }) => {
     localStorage.removeItem('ashva_cart');
   }, []);
 
+  // Guarded so a corrupt/legacy localStorage value can never blank the page
+  const safeItems = Array.isArray(cartItems) ? cartItems : [];
+
   // Compute total item count
-  const totalItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const totalItemCount = safeItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
 
   // Subtotal calculations with bulk pricing logic (e.g. >= 5 units qualifies for bulk price)
-  const cartSubtotal = cartItems.reduce((sum, item) => {
+  const cartSubtotal = safeItems.reduce((sum, item) => {
     const unitPrice = item.quantity >= 5 ? (item.bulkPrice || item.retailPrice * 0.8) : item.retailPrice;
     return sum + unitPrice * item.quantity;
   }, 0);
